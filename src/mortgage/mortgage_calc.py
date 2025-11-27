@@ -17,6 +17,7 @@ class Mortgage:
         fixed_term: int,
         full_term: int,
         month_start: int = 1,
+        overpay: float = 0,
     ) -> None:
         """
         Initialise the mortgage object.
@@ -35,6 +36,8 @@ class Mortgage:
             Total loan duration in years.
         month_start : int
             Starting calendar month for calculating daily interest (default is 1).
+        overpay : float
+            Monthly overpayment amount. Added to the calculated base repayment.
         """
         self.loan: float = loan
         self.fee: float = fee
@@ -42,6 +45,7 @@ class Mortgage:
         self.fixed_term: int = fixed_term
         self.full_term: int = full_term
         self.month_start: int = month_start
+        self.overpay: float = overpay
 
         self.interest: np.ndarray = np.zeros(self.full_term + 1)
         self.balance: np.ndarray = np.zeros(self.full_term + 1)
@@ -53,11 +57,16 @@ class Mortgage:
         self.daily_rate: float = self.rate / (100 * sum(MONTH_DAYS))
         self.full_term_months: int = self.full_term * 12
 
-        self.monthly_repayment: float = self.calculate_monthly_repayment()
+        self.monthly_repayment: float = (
+            self.calculate_monthly_repayment() + self.overpay
+        )
 
     def calculate_monthly_repayment(self) -> float:
         """
         Calculate monthly repayments using the 'Annuity equation'.
+
+        This does not take into account any overpayments and is based solely on the
+        interest rate, term, and loan size.
 
         Returns
         -------

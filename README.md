@@ -44,7 +44,7 @@ import mortgage
 my_mortgage = mortgage.Mortgage(
     loan=10000.00,
     fee=999.00,
-    interest_rate=4.5,
+    rate=4.5,
     fixed_term=3,
     full_term=10,
 )
@@ -80,6 +80,17 @@ After year 10:  balance = 0.25,         repaid = 1367.88,       interest = 32.77
 ```
 
 ### Further options
+
+Additional options to the `Mortgage` class are:
+
+- `month_start`\
+  int, default `1`.
+  Starting calendar month of the mortgage for calculating daily interest (default is 1).
+
+- `overpay`\
+  Float, default `0.00`.
+  A monthly overpayment that is added to the base calculation of monthly repayment and
+  used in all calculations/reports.
 
 Options to the `run_estimate()` method are:
 
